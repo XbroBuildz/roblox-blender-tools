@@ -1,0 +1,86 @@
+{
+  "title": "Kindred vs fighter_c - sword fight B (fighter_c wins)",
+  "set": "Blender Project/fight/set_thetempest_violet.blend",
+  "out_blend": "Blender Project/sword_b/sword_b.blend",
+  "out_wav": "Blender Project/sword_b/sword_b_audio.wav",
+  "renders": "Blender Project/sword_b/renders",
+  "video_name": "sword_b",
+  "fps": 60,
+  "seed": 11,
+  "max_frames": 4000,
+  "ground_prop": "ring_top",
+  "beats": {
+    "bpm": 160,
+    "slow": 1.0,
+    "slow_after": 0
+  },
+  "look": "violet",
+  "music": {
+    "file": "music_b_hq.wav",
+    "bpm": 160,
+    "segments": [
+      [
+        0.0,
+        30.0
+      ],
+      [
+        60.0,
+        95.2
+      ]
+    ]
+  },
+  "characters": [
+    {
+      "tag": "G",
+      "name": "fighter_a",
+      "tint": [
+        1.0,
+        0.12,
+        0.16
+      ],
+      "wash": [
+        0.9,
+        0.05,
+        0.08,
+        1
+      ],
+      "pan": 0.3,
+      "life": {
+        "drag": 0.8,
+        "sway": 0.6,
+        "breath": 4.0,
+        "breath_amp": 0.8
+      },
+      "reweight": [
+        "Handle7"
+      ]
+    },
+    {
+      "tag": "P",
+      "name": "fighter_c",
+      "tint": [
+        0.72,
+        0.45,
+        1.0
+      ],
+      "wash": [
+        0.62,
+        0.3,
+        1.0,
+        1
+      ],
+      "pan": -0.3,
+      "life": {
+        "drag": 1.25,
+        "sway": 1.2,
+        "breath": 3.0,
+        "breath_amp": 1.2
+      }
+    }
+  ],
+  "hud": false,
+  "life": true,
+  "clash_gain": 0.25,
+  "camera_bounds": null,
+  "ring_scale": 0.45
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Props test: katana vs greatsword (not a real video)",
+  "set": "Blender Project/fight/boxing_ring_v2.blend",
+  "out_blend": "Blender Project/sword_test/sword_test.blend",
+  "out_wav": "Blender Project/sword_test/sword_test_audio.wav",
+  "renders": "Blender Project/sword_test/renders",
+  "video_name": "sword_test",
+  "fps": 60,
+  "seed": 4,
+  "max_frames": 3000,
+  "ground_prop": "ring_top",
+  "beats": {"bpm": 128},
+  "look": "teal_arena",
+  "music": {"file": "music_tryme.wav", "bpm": 87},
+  "characters": [
+    {"tag": "G", "name": "fighter_a", "tint": [1.0, 0.62, 0.35], "wash": [1.0, 0.25, 0.18, 1], "pan": 0.3},
+    {"tag": "P", "name": "fighter_c", "tint": [0.72, 0.45, 1.0], "wash": [0.62, 0.3, 1.0, 1], "pan": -0.3}
+  ]
+}

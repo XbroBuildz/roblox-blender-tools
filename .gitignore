@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Blender files, renders and exports (large, and may contain avatars/assets made by others)
+*.blend
+*.blend1
+*.fbx
+*.obj
+*.mtl
+*.png
+*.mp4
+*.wav
+*.mp3
+renders/
+exports/
+!docs/*.jpg
+# Secrets
+.env
+*.env
+*token*.txt
+secrets.*

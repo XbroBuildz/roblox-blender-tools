@@ -1,0 +1,63 @@
+ISLAND SWING: PUT ROBLOX AVATARS IN THE SCENE
+=============================================
+
+1. LOAD THE AVATAR(S) IN ROBLOX STUDIO
+   Open an empty Baseplate, open View > Output, paste this into View > Command Bar,
+   put in the username(s), and click Run:
+
+     local P = game:GetService("Players")
+     local names = {"FIRST_USERNAME", "SECOND_USERNAME"}   -- one name for a solo video
+     local made = {}
+     for i, name in ipairs(names) do
+         local m = P:CreateHumanoidModelFromUserId(P:GetUserIdFromNameAsync(name))
+         m.Name = name
+         m.Parent = workspace
+         m:PivotTo(CFrame.new((i - 1) * 8, 60, 0))
+         m.HumanoidRootPart.Anchored = true
+         table.insert(made, m)
+         print("Loaded", name)
+     end
+     game:GetService("Selection"):Set(made)
+
+   Hover over the viewport and press F to see them. Leave them standing and facing forward.
+
+2. EXPORT
+   Right-click the selected model(s) in Explorer > Export Selection > save the .obj in a
+   new, empty folder (Studio writes the textures next to it). For a couple you can export
+   both together in one .obj.
+
+3. MAKE THE VIDEO (PowerShell)
+
+     cd "$HOME\Documents\Roblox Avatar Export\BlenderRig"
+
+   Solo, on the rope swing:
+     py new_avatar_video.py --obj "C:\path\to\friend.obj" --name FriendName --render 720
+
+   Couple, on the double swing holding hands (one .obj with both avatars):
+     py new_avatar_video.py --couple --obj "C:\path\to\both.obj" --name CoupleName --render 720
+
+   Couple exported as two separate files:
+     py new_avatar_video.py --couple --obj "her.obj" --obj2 "him.obj" --name CoupleName --render 720
+
+   Seat order: whoever stood further left in Studio (the first username in the snippet above)
+   takes the left seat. To swap, add  --left-seat <username>.
+   In a couple, the left-seat avatar gets strawberry ice cream and the right-seat one chocolate.
+
+   --render none     build the Blender project only (2-4 min)
+   --render preview  plus a quick low-res video (about 10 min)
+   --render 720      plus the 1280x720 video with music (about 40 min)
+   --render 1080     plus the 1920x1080 video with music (about 50-60 min)
+
+4. RESULTS:  Documents\Roblox Avatar Export\Blender Project\avatars\<name>\
+     Island Swing - <name>.blend              open in Blender 4.2, textures packed inside
+     renders\<name>_island_swing_720.mp4      (or _1080 / _preview)
+
+Scripts (BlenderRig folder), in the order the tool runs them:
+  split_avatars.py       couple: splits a two-avatar export into one .obj per avatar
+  rig_roblox_avatar.py   rigs a Studio OBJ (R15 skeleton, accessories attached)
+  merge_rigs.py          couple: puts both rigs in one file, left seat first
+  build_swing_scene.py   seats the rider(s), holding hands for couples; swing + leg-kick animation
+  detail_tree_swing.py   island, oak (tree_gen.py), grass detail, sky; ice cream + glances (characters.py)
+  ocean_upgrade.py       rolling waves, foam, distant islands, lighthouse, boats, gulls
+  make_video.py          the 4 camera shots and cuts
+  render_video.py / assemble_video.py   render frames, add make_music.py's track
